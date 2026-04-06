@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #f0b429;
+  --gold-light: #fcd34d;
+  --green: #34d399;
+  --red: #f87171;
+  --blue: #60a5fa;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Dark theme */
+.dark body { background: #0a0a0c; color: #e8e8f0; }
+.dark .MuiTableCell-root { color: #e8e8f0 !important; border-color: #2a2a35 !important; }
+.dark .MuiTableRow-root:hover .MuiTableCell-root { background: #18181d !important; }
+.dark .MuiTableHead-root .MuiTableCell-root { background: #18181d !important; color: #9090a8 !important; }
+.dark .MuiTablePagination-root { color: #9090a8 !important; }
+.dark .MuiTablePagination-selectIcon { color: #9090a8 !important; }
+.dark .MuiSelect-icon { color: #9090a8 !important; }
+.dark .MuiTableSortLabel-root { color: #9090a8 !important; }
+.dark .MuiTableSortLabel-root.Mui-active { color: #f0b429 !important; }
+.dark .MuiTableSortLabel-icon { color: #f0b429 !important; }
+.dark .MuiInputBase-root { color: #9090a8 !important; }
+.dark .MuiSvgIcon-root { color: #9090a8 !important; }
+
+/* Light theme MUI overrides */
+.light .MuiTableCell-root { border-color: #e2e2ec !important; }
+.light .MuiTableHead-root .MuiTableCell-root { background: #f9f9fc !important; color: #4a4a6a !important; }
+.light .MuiTableSortLabel-root.Mui-active { color: #d97706 !important; }
+.light .MuiTableSortLabel-icon { color: #d97706 !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a35; border-radius: 99px; }
+
+/* Animation utilities */
+.animate-stagger > * {
+  opacity: 0;
+  animation: fadeUp 0.35s ease forwards;
+}
+.animate-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.animate-stagger > *:nth-child(2) { animation-delay: 60ms; }
+.animate-stagger > *:nth-child(3) { animation-delay: 120ms; }
+.animate-stagger > *:nth-child(4) { animation-delay: 180ms; }
+.animate-stagger > *:nth-child(5) { animation-delay: 240ms; }
+.animate-stagger > *:nth-child(6) { animation-delay: 300ms; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Recharts custom */
+.recharts-tooltip-wrapper { z-index: 1000; }
